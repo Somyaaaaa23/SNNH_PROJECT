@@ -1,0 +1,377 @@
+/* Panchnama Luxury Editorial Design System
+ * Off-white + Blush Pink + Olive Green & Espresso Brown gradients.
+ * Typography: Cormorant Garamond & Times New Roman, with IBM Plex Mono for hashes/IDs.
+ */
+
+:root {
+  /* Core Luxury Palette */
+  --ivory: #FAF6F0;
+  --blush: #F3DFDF;
+  --parchment: #FFFDF9;
+  --olive-soft: #E7ECE0;
+  --olive: #46593B;
+  --olive-deep: #2D3B25;
+  --brown: #6D4C3D;
+  --brown-deep: #3E271E;
+  --ink: var(--brown-deep);
+  --ink-muted: #634B41;
+  --rose: #C48B8E;
+
+  /* Verdict & Semantic Tones */
+  --ship: #2E5A36;
+  --canary: #7D5A2A;
+  --hold: #8A2B2B;
+  --more: #5D3754;
+
+  /* Luxury Multi-Stop Gradients */
+  --bg-luxury: linear-gradient(
+    135deg,
+    var(--ivory) 0%,
+    var(--blush) 45%,
+    var(--olive-soft) 100%
+  );
+  --surface-luxury: linear-gradient(
+    180deg,
+    var(--parchment) 0%,
+    var(--ivory) 100%
+  );
+  --banner-luxury: linear-gradient(
+    120deg,
+    var(--olive-deep) 0%,
+    var(--olive) 48%,
+    var(--brown) 100%
+  );
+  --accent-ribbon: linear-gradient(
+    90deg,
+    var(--olive) 0%,
+    var(--brown) 55%,
+    var(--rose) 100%
+  );
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-body: "Times New Roman", "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Geometry & Editorial Elevation */
+  --border-width: 1.5px;
+  --radius: 6px;
+  --shadow-editorial: 4px 4px 0 0 var(--brown);
+  --shadow-editorial-sm: 2px 2px 0 0 var(--brown);
+  --shadow-none: 0 0 0 0 var(--brown);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-luxury);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.panch-display {
+  font-family: var(--font-display);
+  color: var(--olive-deep);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+code,
+pre,
+.panch-mono {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--olive-deep);
+  outline-offset: 2px;
+}
+
+.panch-shell {
+  min-height: 100vh;
+  padding: 28px 24px 64px;
+  background: var(--bg-luxury);
+}
+
+.panch-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panch-hero {
+  background: var(--banner-luxury);
+  color: var(--parchment);
+  border: var(--border-width) solid var(--brown-deep);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-editorial);
+  padding: 24px 28px;
+}
+
+.panch-hero h1,
+.panch-hero h2,
+.panch-hero p {
+  color: var(--parchment);
+}
+
+.panch-card {
+  background: var(--surface-luxury);
+  border: var(--border-width) solid var(--brown);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-editorial);
+  padding: 22px 26px;
+}
+
+.panch-ribbon {
+  height: 4px;
+  width: 100%;
+  background: var(--accent-ribbon);
+  border-radius: 2px;
+  margin: 10px 0 14px;
+}
+
+.panch-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.panch-tab {
+  appearance: none;
+  background: var(--parchment);
+  color: var(--ink);
+  border: var(--border-width) solid var(--brown);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-editorial-sm);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.panch-tab:hover {
+  background: var(--blush);
+}
+
+.panch-tab--active {
+  background: var(--banner-luxury);
+  color: var(--parchment);
+  border-color: var(--olive-deep);
+}
+
+.panch-tab-sub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.panch-btn {
+  appearance: none;
+  background: var(--banner-luxury);
+  color: var(--parchment);
+  border: var(--border-width) solid var(--brown-deep);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-editorial-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.panch-btn:hover {
+  background: linear-gradient(120deg, var(--brown-deep) 0%, var(--olive-deep) 100%);
+}
+
+.panch-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-none);
+}
+
+.panch-btn--secondary {
+  background: var(--parchment);
+  color: var(--ink);
+  border-color: var(--brown);
+}
+
+.panch-btn--secondary:hover {
+  background: var(--blush);
+}
+
+.panch-btn:disabled {
+  cursor: not-allowed;
+  background: var(--ivory);
+  color: var(--ink-muted);
+  box-shadow: var(--shadow-none);
+}
+
+.panch-input,
+.panch-select {
+  background-color: var(--parchment);
+  color: var(--ink);
+  border: var(--border-width) solid var(--brown);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  padding: 8px 10px;
+}
+
+.panch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--brown);
+  border-radius: var(--radius);
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.panch-badge--blush {
+  background-color: var(--blush);
+  border-color: var(--rose);
+}
+
+.panch-badge--olive {
+  background-color: var(--olive-soft);
+  border-color: var(--olive);
+}
+
+.panch-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--brown-deep);
+}
+
+.panch-swatch--ship { background-color: var(--ship); }
+.panch-swatch--canary { background-color: var(--canary); }
+.panch-swatch--hold { background-color: var(--hold); }
+.panch-swatch--more { background-color: var(--more); }
+.panch-swatch--olive { background-color: var(--olive); }
+.panch-swatch--rose { background-color: var(--rose); }
+
+.panch-verdict-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: var(--border-width) solid var(--brown-deep);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-editorial-sm);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--parchment);
+}
+
+.panch-verdict-stamp--SHIP {
+  background: linear-gradient(135deg, var(--olive-deep) 0%, var(--ship) 100%);
+}
+.panch-verdict-stamp--SHIP_WITH_CANARY {
+  background: linear-gradient(135deg, var(--brown) 0%, var(--canary) 100%);
+}
+.panch-verdict-stamp--HOLD {
+  background: linear-gradient(135deg, var(--brown-deep) 0%, var(--hold) 100%);
+}
+.panch-verdict-stamp--NEED_MORE_EVIDENCE {
+  background: linear-gradient(135deg, var(--brown) 0%, var(--more) 100%);
+}
+
+.panch-clause {
+  border: 1px solid var(--brown);
+  border-radius: var(--radius);
+  background-color: var(--parchment);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
+}
+
+.panch-clause--safe {
+  border-left: 7px solid var(--ship);
+}
+
+.panch-clause--risky {
+  border-left: 7px solid var(--hold);
+}
+
+.panch-clause--neutral {
+  border-left: 7px solid var(--canary);
+}
+
+.panch-clause-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--olive-deep);
+}
+
+.panch-muted {
+  color: var(--ink-muted);
+}
+
+.panch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.panch-table th,
+.panch-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--rose);
+}
+
+.panch-table th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--olive-deep);
+  border-bottom: 2px solid var(--brown);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

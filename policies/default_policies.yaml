@@ -1,0 +1,61 @@
+policies:
+  - id: no_critical_vuln
+    type: hard
+    description: Block releases with known dependency vulnerabilities or critical static analysis findings.
+    required_signals: [dependency_risk, static_analysis]
+    rule:
+      any_gt:
+        - signal: dependency_risk
+          field: known_vulns
+          threshold: 0
+        - signal: static_analysis
+          field: critical_findings
+          threshold: 0
+
+  - id: migration_two_approvals
+    type: hard
+    description: Database migrations require at least two peer approvals.
+    required_signals: [diff_risk, review_signals]
+    rule:
+      all:
+        - signal: diff_risk
+          field: has_migration
+          equals: true
+        - signal: review_signals
+          field: approvals
+          lt: 2
+
+  - id: failing_tests_gate
+    type: hard
+    description: Block releases with two or more newly failing tests.
+    required_signals: [test_results]
+    rule:
+      all:
+        - signal: test_results
+          field: newly_failing
+          gte: 2
+
+  - id: unresolved_review_comments
+    type: soft
+    risk_penalty: 0.35
+    description: Unresolved review comments increase release risk.
+    required_signals: [review_signals]
+    rule:
+      all:
+        - signal: review_signals
+          field: unresolved_comments
+          gt: 0
+
+  - id: high_fragile_churn_review
+    type: soft
+    risk_penalty: 0.40
+    description: High churn in fragile modules with rushed review (< 15 minutes) adds risk.
+    required_signals: [diff_risk, review_signals]
+    rule:
+      all:
+        - signal: diff_risk
+          field: fragile_module_churn
+          gte: 0.65
+        - signal: review_signals
+          field: review_minutes
+          lt: 15
